@@ -37,7 +37,7 @@ export default function HeroSection() {
       setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [rotatingWords.length]);
 
   const containerVariants = {
     hidden: { opacity: 0 },

@@ -127,7 +127,7 @@ export default function TestimonialCarousel() {
             </div>
 
             <p className="text-lg md:text-xl text-gray-700 mb-8 text-center leading-relaxed">
-              "{currentTestimonial.text}"
+              &ldquo;{currentTestimonial.text}&rdquo;
             </p>
 
             <div className="text-center">

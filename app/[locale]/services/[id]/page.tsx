@@ -54,6 +54,14 @@ export default function ServiceDetailPage() {
   const tValidation = useTranslations('contact.validation');
   const [submitted, setSubmitted] = useState(false);
 
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ServiceFormData>({
+    resolver: zodResolver(serviceFormSchema),
+  });
+
   const service = services.find((s) => s.id === serviceId);
 
   if (!service) {
@@ -68,14 +76,6 @@ export default function ServiceDetailPage() {
       </div>
     );
   }
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<ServiceFormData>({
-    resolver: zodResolver(serviceFormSchema),
-  });
 
   const onSubmit = async (data: ServiceFormData) => {
     // Simulate API call
